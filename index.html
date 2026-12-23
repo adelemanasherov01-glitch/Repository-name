@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE RANDOM LAB</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #090914;
+  color: white;
+  text-align: center;
+}
+header { padding: 55px 15px 25px; }
+h1 {
+  font-size: clamp(38px, 8vw, 65px);
+  color: #b78cff;
+  text-shadow: 0 0 25px #853cff;
+  margin-bottom: 10px;
+}
+.subtitle { color: #aaa; font-size: 18px; }
+nav { margin: 20px; }
+nav a {
+  color: #d6baff;
+  text-decoration: none;
+  margin: 10px;
+}
+.container {
+  max-width: 750px;
+  margin: auto;
+  padding: 15px;
+}
+.card {
+  background: #17172b;
+  border: 1px solid #563b82;
+  border-radius: 20px;
+  padding: 30px 20px;
+  margin: 20px 0;
+  box-shadow: 0 0 25px #6428a522;
+}
+h2 { color: #c5a1ff; }
+button {
+  background: linear-gradient(90deg,#8d43e8,#4d83ff);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 25px;
+  font-size: 17px;
+  cursor: pointer;
+  margin: 10px;
+}
+button:hover { transform: scale(1.05); }
+#result {
+  font-size: 20px;
+  line-height: 1.7;
+  min-height: 65px;
+  margin-top: 20px;
+}
+footer { color: #777; padding: 30px; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>THE RANDOM LAB</h1>
+<p class="subtitle">ברוכים הבאים למעבדת הדברים המוזרים 🧪</p>
+<nav>
+<a href="#facts">עובדות</a>
+<a href="#mystery">מסתורין</a>
+<a href="#quiz">טריוויה</a>
+</nav>
+</header>
+
+<main class="container">
+
+<section class="card" id="facts">
+<h2>🎲 מכונת העובדות</h2>
+<p>לחצו על הכפתור וגלו משהו שלא ידעתם!</p>
+<button onclick="randomFact()">הגרל עובדה!</button>
+<div id="result">העובדה הבאה מחכה לכם...</div>
+</section>
+
+<section class="card" id="mystery">
+<h2>👽 אזור המסתורין</h2>
+<p>האם אתם מוכנים לתעלומות מוזרות?</p>
+<button onclick="mystery()">גלה תעלומה</button>
+<div id="mysteryResult"></div>
+</section>
+
+<section class="card" id="quiz">
+<h2>🧠 מבחן הידע</h2>
+<p id="question">איזה בעל חיים לא יכול לקפוץ?</p>
+<button onclick="answer(true)">פיל</button>
+<button onclick="answer(false)">ארנב</button>
+<div id="quizResult"></div>
+</section>
+
+</main>
+
+<footer>
+THE RANDOM LAB © 2026
+<br>נוצר בשביל הסקרנים בעולם ✨
+</footer>
+
+<script>
+const facts = [
+"לתמנון יש שלושה לבבות!",
+"יום אחד על נוגה ארוך יותר משנה על נוגה.",
+"כרישים קיימים עוד לפני העצים.",
+"לדבש יש חיי מדף ארוכים במיוחד.",
+"פרפרים טועמים בעזרת הרגליים.",
+"הלב של לווייתן כחול עצום בגודלו.",
+"יש מדוזות שיכולות לחזור לשלב צעיר במחזור החיים שלהן."
+];
+
+const mysteries = [
+"האם אנחנו באמת לבד ביקום? המדענים עדיין מחפשים תשובה.",
+"יש מקומות באוקיינוס שעדיין לא נחקרו לעומק.",
+"למה אנחנו חולמים? עדיין יש הרבה שאלות פתוחות.",
+"מה היה לפני המפץ הגדול? זו עדיין שאלה פתוחה בפיזיקה."
+];
+
+function randomFact() {
+  document.getElementById("result").textContent =
+    facts[Math.floor(Math.random()*facts.length)];
+}
+
+function mystery() {
+  document.getElementById("mysteryResult").textContent =
+    mysteries[Math.floor(Math.random()*mysteries.length)];
+}
+
+function answer(correct) {
+  document.getElementById("quizResult").textContent =
+    correct ? "🔥 נכון מאוד! כל הכבוד!" : "❌ לא נכון! נסו שוב.";
+}
+</script>
+
+</body>
+</html>
