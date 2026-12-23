@@ -1,142 +1,247 @@
 
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>THE RANDOM LAB</title>
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #090914;
+  background: #080814;
   color: white;
   text-align: center;
 }
-header { padding: 55px 15px 25px; }
+
+header { padding: 65px 15px 35px; }
+
 h1 {
-  font-size: clamp(38px, 8vw, 65px);
-  color: #b78cff;
-  text-shadow: 0 0 25px #853cff;
-  margin-bottom: 10px;
+  font-size: clamp(40px, 9vw, 75px);
+  color: #c19aff;
+  text-shadow: 0 0 30px #8b35ff;
+  margin-bottom: 12px;
+  letter-spacing: 3px;
 }
-.subtitle { color: #aaa; font-size: 18px; }
-nav { margin: 20px; }
+
+.subtitle {
+  color: #aaa;
+  font-size: 18px;
+}
+
+nav { margin: 25px 10px; }
+
 nav a {
-  color: #d6baff;
+  color: #c8a7ff;
   text-decoration: none;
-  margin: 10px;
+  margin: 12px;
+  font-weight: bold;
 }
+
+nav a:hover { color: white; }
+
 .container {
-  max-width: 750px;
+  max-width: 800px;
   margin: auto;
   padding: 15px;
 }
+
 .card {
-  background: #17172b;
-  border: 1px solid #563b82;
-  border-radius: 20px;
-  padding: 30px 20px;
-  margin: 20px 0;
-  box-shadow: 0 0 25px #6428a522;
+  background: linear-gradient(145deg,#19192e,#111121);
+  border: 1px solid #6943a0;
+  border-radius: 22px;
+  padding: 35px 20px;
+  margin: 25px 0;
+  box-shadow: 0 0 30px #7628bd22;
+  transition: 0.3s;
 }
-h2 { color: #c5a1ff; }
+
+.card:hover {
+  border-color: #b17aff;
+  transform: translateY(-3px);
+}
+
+h2 {
+  color: #c19aff;
+  font-size: 28px;
+}
+
+p { color: #bbb; line-height: 1.6; }
+
 button {
-  background: linear-gradient(90deg,#8d43e8,#4d83ff);
+  background: linear-gradient(90deg,#853eea,#456fff);
   color: white;
   border: none;
   border-radius: 12px;
-  padding: 14px 25px;
-  font-size: 17px;
+  padding: 15px 25px;
+  font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
-  margin: 10px;
+  margin: 8px;
+  transition: 0.2s;
 }
-button:hover { transform: scale(1.05); }
-#result {
-  font-size: 20px;
+
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 20px #8855ff;
+}
+
+.result {
+  font-size: 19px;
   line-height: 1.7;
-  min-height: 65px;
-  margin-top: 20px;
+  margin-top: 25px;
+  min-height: 55px;
+  color: #e3d5ff;
 }
-footer { color: #777; padding: 30px; }
+
+footer {
+  padding: 35px;
+  color: #777;
+  font-size: 13px;
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
 <h1>THE RANDOM LAB</h1>
-<p class="subtitle">ברוכים הבאים למעבדת הדברים המוזרים 🧪</p>
+<p class="subtitle">Discover the weird. Explore the unknown.</p>
+
 <nav>
-<a href="#facts">עובדות</a>
-<a href="#mystery">מסתורין</a>
-<a href="#quiz">טריוויה</a>
+<a href="#facts">Random Facts</a>
+<a href="#mystery">Mysteries</a>
+<a href="#quiz">Trivia</a>
 </nav>
 </header>
 
 <main class="container">
 
 <section class="card" id="facts">
-<h2>🎲 מכונת העובדות</h2>
-<p>לחצו על הכפתור וגלו משהו שלא ידעתם!</p>
-<button onclick="randomFact()">הגרל עובדה!</button>
-<div id="result">העובדה הבאה מחכה לכם...</div>
+<h2>🎲 Random Fact Generator</h2>
+<p>Ready to learn something unbelievable?</p>
+<button onclick="randomFact()">GENERATE A FACT</button>
+<div class="result" id="factResult">
+Your next discovery is waiting...
+</div>
 </section>
 
 <section class="card" id="mystery">
-<h2>👽 אזור המסתורין</h2>
-<p>האם אתם מוכנים לתעלומות מוזרות?</p>
-<button onclick="mystery()">גלה תעלומה</button>
-<div id="mysteryResult"></div>
+<h2>👽 The Mystery Zone</h2>
+<p>Explore strange questions about our universe.</p>
+<button onclick="randomMystery()">REVEAL A MYSTERY</button>
+<div class="result" id="mysteryResult">
+Some secrets are still waiting to be discovered...
+</div>
 </section>
 
 <section class="card" id="quiz">
-<h2>🧠 מבחן הידע</h2>
-<p id="question">איזה בעל חיים לא יכול לקפוץ?</p>
-<button onclick="answer(true)">פיל</button>
-<button onclick="answer(false)">ארנב</button>
-<div id="quizResult"></div>
+<h2>🧠 Brain Challenge</h2>
+<p id="question">Which animal has three hearts?</p>
+<button onclick="answer(0)">Shark</button>
+<button onclick="answer(1)">Octopus</button>
+<button onclick="answer(2)">Dolphin</button>
+<div class="result" id="quizResult">
+Choose your answer!
+</div>
+<button onclick="nextQuestion()">NEXT QUESTION</button>
 </section>
 
 </main>
 
 <footer>
 THE RANDOM LAB © 2026
-<br>נוצר בשביל הסקרנים בעולם ✨
+<br><br>
+Built for curious minds. Keep exploring. ✨
 </footer>
 
 <script>
+
 const facts = [
-"לתמנון יש שלושה לבבות!",
-"יום אחד על נוגה ארוך יותר משנה על נוגה.",
-"כרישים קיימים עוד לפני העצים.",
-"לדבש יש חיי מדף ארוכים במיוחד.",
-"פרפרים טועמים בעזרת הרגליים.",
-"הלב של לווייתן כחול עצום בגודלו.",
-"יש מדוזות שיכולות לחזור לשלב צעיר במחזור החיים שלהן."
+"An octopus has three hearts!",
+"Sharks existed before trees.",
+"A day on Venus is longer than its year.",
+"Butterflies taste with their feet.",
+"Some turtles can breathe through their rear end.",
+"Bananas are technically berries.",
+"The Moon is slowly moving away from Earth.",
+"An average cloud can weigh hundreds of tons."
 ];
 
 const mysteries = [
-"האם אנחנו באמת לבד ביקום? המדענים עדיין מחפשים תשובה.",
-"יש מקומות באוקיינוס שעדיין לא נחקרו לעומק.",
-"למה אנחנו חולמים? עדיין יש הרבה שאלות פתוחות.",
-"מה היה לפני המפץ הגדול? זו עדיין שאלה פתוחה בפיזיקה."
+"Are we alone in the universe? Scientists are still searching for an answer.",
+"What exists at the bottom of the deepest parts of the ocean?",
+"What happened before the Big Bang?",
+"Why do humans dream? Science still has many unanswered questions.",
+"Could life exist on planets outside our solar system?"
 ];
 
+const questions = [
+{
+q:"Which animal has three hearts?",
+a:["Shark","Octopus","Dolphin"],
+correct:1
+},
+{
+q:"Which planet is known as the Red Planet?",
+a:["Mars","Venus","Jupiter"],
+correct:0
+},
+{
+q:"What is the largest ocean on Earth?",
+a:["Atlantic","Indian","Pacific"],
+correct:2
+},
+{
+q:"How many bones does an adult human usually have?",
+a:["206","150","300"],
+correct:0
+},
+{
+q:"Which animal is the largest on Earth?",
+a:["Elephant","Blue Whale","Giraffe"],
+correct:1
+}
+];
+
+let currentQuestion = 0;
+
 function randomFact() {
-  document.getElementById("result").textContent =
-    facts[Math.floor(Math.random()*facts.length)];
+  const fact = facts[Math.floor(Math.random()*facts.length)];
+  document.getElementById("factResult").textContent = fact;
 }
 
-function mystery() {
-  document.getElementById("mysteryResult").textContent =
-    mysteries[Math.floor(Math.random()*mysteries.length)];
+function randomMystery() {
+  const mystery = mysteries[Math.floor(Math.random()*mysteries.length)];
+  document.getElementById("mysteryResult").textContent = mystery;
 }
 
-function answer(correct) {
+function showQuestion() {
+  const q = questions[currentQuestion];
+  document.getElementById("question").textContent = q.q;
+  const buttons = document.querySelectorAll("#quiz button");
+  for(let i=0;i<3;i++) {
+    buttons[i].textContent = q.a[i];
+  }
+  document.getElementById("quizResult").textContent = "Choose your answer!";
+}
+
+function answer(choice) {
+  const q = questions[currentQuestion];
   document.getElementById("quizResult").textContent =
-    correct ? "🔥 נכון מאוד! כל הכבוד!" : "❌ לא נכון! נסו שוב.";
+    choice === q.correct
+    ? "🔥 CORRECT! Amazing job!"
+    : "❌ Not quite! The correct answer is " + q.a[q.correct] + ".";
 }
+
+function nextQuestion() {
+  currentQuestion = (currentQuestion + 1) % questions.length;
+  showQuestion();
+}
+
 </script>
 
 </body>
